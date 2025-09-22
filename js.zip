@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Funksiya Namuna</title>
+</head>
+<body>
+  <h1>Test</h1>
+
+  <h3>1-masala: IPni himoyalangan ko‘rinishga o‘tkazish</h3>
+  <input type="text" id="ipInput" placeholder="Masalan: 1.1.1.1">
+  <button onclick="testIP()">Natijani ko‘rish</button>
+  <p id="ipNatija"></p>
+
+  <h3>2-masala: Matndagi oxirgi so‘z uzunligi</h3>
+  <input type="text" id="textInput" placeholder="Masalan: Salom Dunyo!">
+  <button onclick="testText()">Natijani ko‘rish</button>
+  <p id="textNatija"></p>
+
+  <script>
+    // --- 1-masala ---
+    function protectIP(ip) {
+        var parts = ip.split('.');
+        if (parts.length !== 4) {
+            return "Xatolik: IP noto‘g‘ri";
+        }
+        for (var i = 0; i < parts.length; i++) {
+            if (!/^\d+$/.test(parts[i])) {
+                return "Xatolik: IP faqat raqam va nuqtadan iborat bo‘lishi kerak";
+            }
+            var num = Number(parts[i]);
+            if (num < 0 || num > 255) {
+                return "Xatolik: IP noto‘g‘ri (0-255 bo‘lishi kerak)";
+            }
+        }
+        return ip.replace(/\./g, '[.]');
+    }
+
+    function testIP() {
+      var ip = document.getElementById('ipInput').value;
+      document.getElementById('ipNatija').textContent = protectIP(ip);
+    }
+
+    // --- 2-masala ---
+    function lastWordLength(text) {
+        if (!text || text.trim() === '') {
+            return 0;
+        }
+        text = text.trim();
+        text = text.replace(/\s+/g, ' ');
+        text = text.replace(/[.,!?]+$/g, '');
+        var words = text.split(' ');
+        var last = words[words.length - 1];
+        return last.length;
+    }
+
+    function testText() {
+      var txt = document.getElementById('textInput').value;
+      document.getElementById('textNatija').textContent = lastWordLength(txt);
+    }
+  </script>
+</body>
+</html>
